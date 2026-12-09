@@ -1,0 +1,579 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Queen Paradise Estate Resort </title>
+<!-- Stylesheets -->
+<link href="css/bootstrap.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+<!-- Responsive File -->
+<link href="css/responsive.css" rel="stylesheet">
+
+<link rel="shortcut icon" href="img/logo1.avif" type="image/x-icon">
+<link rel="icon" href="img/logo1.avif" type="image/x-icon">
+
+<!-- Responsive Settings -->
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+<!--[if lt IE 9]><script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.js"></script><![endif]-->
+<!--[if lt IE 9]><script src="js/respond.js"></script><![endif]-->
+
+
+
+
+
+<style>
+@media screen and (max-width: 768px) {
+    .logo-box .logo img {
+        height: 60px;
+        width: auto;
+        
+    }
+
+    
+}
+
+
+
+
+.header {
+  background-color: #fff;
+  padding: 15px 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.logo-link {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  gap: 10px;
+}
+
+.logo-img {
+  height: 95px;
+  width: auto;
+  margin-left: -70px;
+}
+
+.brand-name {
+  font-size: 25px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.nav ul {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+}
+
+.nav ul li a {
+  text-decoration: none;
+  color: #000000;
+  font-size: 16px;
+  
+  transition: color 0.3s;
+}
+
+.nav ul li a:hover {
+  color: #9b6a0e;
+}
+
+.book-btn {
+  background-color: #9b6a0e;
+  color: white;
+  padding: 8px 16px;
+  text-decoration: none;
+  border-radius: 4px;
+  font-weight: 500;
+  transition: background 0.3s;
+}
+
+.book-btn:hover {
+  background-color: #805708;
+    color: #ddcece;
+}
+
+/* Burger menu icon */
+.burger {
+  display: none;
+  font-size: 26px;
+  cursor: pointer;
+  color: #2a2a2a;
+}
+
+/* Mobile Styles */
+@media (max-width: 768px) {
+  .burger {
+    display: block;
+  }
+
+  .nav {
+    width: 100%;
+    display: none;
+  }
+
+  .nav.active {
+    display: block;
+    margin-top: 10px;
+  }.logo-img {
+  height: 45px;
+  width: auto;
+}
+
+.logo-img {
+  height: 45px;
+  width: auto;
+  margin-left: 10px;
+}
+  .nav ul {
+    flex-direction: column;
+    gap: 10px;
+    background-color: #000000;
+    padding: 15px;
+    border-top: 1px solid #eee;
+  }
+
+
+  
+.nav ul li a {
+  text-decoration: none;
+  color: #ffffff;
+  font-size: 16px;
+  
+  transition: color 0.3s;
+}
+
+.brand-name {
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+  .book-btn {
+    display: none;
+  }
+}
+
+
+
+/* Logo text resize for mobile view */
+@media only screen and (max-width: 768px) {
+    .logo-text {
+        font-size: 12px !important;  /* Adjust this value as needed */
+        display: inline-block;
+    }
+}
+
+
+
+</style>
+</head>
+
+
+
+<body>
+
+<div class="page-wrapper">
+
+ <header class="header">
+  <div class="container">
+    <div class="logo">
+      <a href="#home" class="logo-link">
+        <img src="img/logo1.avif" alt="Queens Paradise Logo" class="logo-img">
+        <span style="color: #9b6a0e;" class="brand-name">Queens Paradise Estate Resort</span>
+      </a>
+    </div>
+
+    <!-- Hamburger Icon -->
+    <div class="burger" id="burger">
+      ☰
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav" id="nav-menu">
+      <ul>
+
+              <li><a href="index.html"><strong>Home</strong></a></li>
+        <li><a href="about.html"><strong>About Us</strong></a></li>
+        <li><a href="villas.html"><strong>Villas</strong></a></li>
+        <li><a href="aminities.html"><strong>Amenities</strong></a></li>
+        <li><a href="gallery.html"><strong>Gallery</strong></a></li>
+        <li><a href="contact.html"><strong>Contact</strong></a></li>
+      </ul>
+    </nav>
+
+    <a href="contact.html" class="book-btn">Book Now</a>
+  </div>
+
+  
+</header>
+    <!-- End Main Header -->
+
+    
+
+    <!-- Banner Section -->
+    <section class="page-banner">
+        <div class="image-layer" style="background-image:url(img/maria.jpg);"></div>
+        <div class="banner-bottom-pattern"></div>
+
+        <div class="banner-inner">
+            <div class="auto-container">
+                <div class="inner-container clearfix">
+                    <h1>Buddies Villa</h1>
+                    <div class="page-nav">
+                        <ul class="bread-crumb clearfix">
+                            <li><a href="index.html">Home</a></li>
+                            <li class="active">Buddies Villa</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!--End Banner Section -->
+
+
+
+  <!--Rooms Section-->
+    <section class="rooms-section-three">
+        <div class="pattern-top"></div>
+        <div class="auto-container">
+            <div class="sec-title centered">
+                <h2>Room & Suites</h2>
+                <div class="lower-text">Look no further than our Buddies Villa at Queens Paradise Resort!</div>
+            </div>
+            <div class="carousel-box single-item-carousel owl-theme owl-carousel">
+                <div class="room-block-three">
+                    <div class="inner-box">
+                        <div class="image-box">
+                            <div class="image-layer" style="background-image: url(img/villa/bud2.jpeg);"></div>
+                        
+                        </div>
+                  
+                    </div>
+                </div>
+                <div class="room-block-three">
+                    <div class="inner-box">
+                        <div class="image-box">
+                            <div class="image-layer" style="background-image: url(img/villa/bud3.jpeg);"></div>
+                    
+                        </div>
+                    
+                    </div>
+                </div>
+                <div class="room-block-three">
+                    <div class="inner-box">
+                        <div class="image-box">
+                            <div class="image-layer" style="background-image: url(img/villa/bud1.jpeg);"></div>
+              
+                        </div>
+                 
+                    </div>
+                </div>
+                 <div class="room-block-three">
+                    <div class="inner-box">
+                        <div class="image-box">
+                            <div class="image-layer" style="background-image: url(img/villa/bud4.jpeg);"></div>
+    
+                        </div>
+                 
+                    </div>
+                </div>
+              
+            </div>
+        </div>
+    </section>
+
+
+
+
+
+ <!--Why Section-->
+    <section class="why-us-two">
+        <span class="dotted-pattern dotted-pattern-6"></span>
+        <span class="tri-pattern tri-pattern-5"></span>
+        <div class="circles">
+            <div class="c-1"></div>
+            <div class="c-2"></div>
+        </div>
+        <div class="auto-container">
+            <div class="sec-title centered">
+                <h2>Why Choose Us ?</h2>
+                <div class="lower-text">At Queen Paradise Estate Resort, we deliver an Unforgettable Experience in the Heart of Nature and Luxury. </div>
+            </div>
+            <div class="row clearfix">
+                <!--Feature Box-->
+                <div class="feature-box-two col-xl-3 col-lg-4 col-md-6 col-sm-12 wow fadeInUp" data-wow-delay="0ms" data-wow-duration="1500ms">
+                    <div class="inner-box">
+                        <div class="icon-box">
+                            <span class="circle"></span>
+                            <span><img src="img/wifi.png" style="height: 50px;"></span>
+                        </div>
+                        <h4>Wifi Enabled</h4>
+                    </div>
+                </div>
+
+                <!--Feature Box-->
+                <div class="feature-box-two col-xl-3 col-lg-4 col-md-6 col-sm-12 wow fadeInUp" data-wow-delay="200ms" data-wow-duration="1500ms">
+                    <div class="inner-box">
+                        <div class="icon-box">
+                            <span class="circle"></span>
+                            <span ><img src="img/water-tap.png"  style="height: 50px;"></span>
+                        </div>
+                        <h4>Hot/Cold Water</h4>
+                    </div>
+                </div>
+
+                <!--Feature Box-->
+                <div class="feature-box-two col-xl-3 col-lg-4 col-md-6 col-sm-12 wow fadeInUp" data-wow-delay="400ms" data-wow-duration="1500ms">
+                    <div class="inner-box">
+                        <div class="icon-box">
+                            <span class="circle"></span>
+                             <span ><img src="img/tv.png"  style="height: 50px;"></span>
+                        </div>
+                        <h4>LED Tv</h4>
+                    </div>
+                </div>
+
+                <!--Feature Box-->
+                <div class="feature-box-two col-xl-3 col-lg-4 col-md-6 col-sm-12 wow fadeInUp" data-wow-delay="600ms" data-wow-duration="1500ms">
+                    <div class="inner-box">
+                        <div class="icon-box">
+                            <span class="circle"></span>
+                             <span ><img src="img/security.png"  style="height: 50px;"></span>
+                        </div>
+                        <h4>Security Guard</h4>
+                    </div>
+                </div>
+
+                <!--Feature Box-->
+                <div class="feature-box-two col-xl-3 col-lg-4 col-md-6 col-sm-12 wow fadeInUp" data-wow-delay="0ms" data-wow-duration="1500ms">
+                    <div class="inner-box">
+                        <div class="icon-box">
+                            <span class="circle"></span>
+                        <span ><img src="img/transport.png"  style="height: 50px;"></span>
+                        </div>
+                        <h4>Elevator Facility</h4>
+                    </div>
+                </div>
+
+                <!--Feature Box-->
+                <div class="feature-box-two col-xl-3 col-lg-4 col-md-6 col-sm-12 wow fadeInUp" data-wow-delay="200ms" data-wow-duration="1500ms">
+                    <div class="inner-box">
+                        <div class="icon-box">
+                            <span class="circle"></span>
+                            <span ><img src="img/parking.png"  style="height: 50px;"></span>
+                        </div>
+                        <h4>Car Parking</h4>
+                    </div>
+                </div>
+
+                <!--Feature Box-->
+                <div class="feature-box-two col-xl-3 col-lg-4 col-md-6 col-sm-12 wow fadeInUp" data-wow-delay="400ms" data-wow-duration="1500ms">
+                    <div class="inner-box">
+                        <div class="icon-box">
+                            <span class="circle"></span>
+                              <span ><img src="img/ac.png"  style="height: 50px;"></span>
+                        </div>
+                        <h4>AC Rooms</h4>
+                    </div>
+                </div>
+
+                <!--Feature Box-->
+                <div class="feature-box-two col-xl-3 col-lg-4 col-md-6 col-sm-12 wow fadeInUp" data-wow-delay="600ms" data-wow-duration="1500ms">
+                    <div class="inner-box">
+                        <div class="icon-box">
+                            <span class="circle"></span>
+                             <span ><img src="img/towel.png"  style="height: 50px;"></span>
+                        </div>
+                        <h4> towels</h4>
+                    </div>
+                </div>
+
+                
+                <!--Feature Box-->
+                <div class="feature-box-two col-xl-3 col-lg-4 col-md-6 col-sm-12 wow fadeInUp" data-wow-delay="600ms" data-wow-duration="1500ms">
+                    <div class="inner-box">
+                        <div class="icon-box">
+                            <span class="circle"></span>
+                             <span ><img src="img/breakfast.png"  style="height: 50px;"></span>
+                        </div>
+                        <h4>Breakfast</h4>
+                    </div>
+                </div>
+
+                
+                <!--Feature Box-->
+                <div class="feature-box-two col-xl-3 col-lg-4 col-md-6 col-sm-12 wow fadeInUp" data-wow-delay="600ms" data-wow-duration="1500ms">
+                    <div class="inner-box">
+                        <div class="icon-box">
+                            <span class="circle"></span>
+                          <span ><img src="img/wat.png"  style="height: 50px;"></span>
+                        </div>
+                        <h4>Bottled Water</h4>
+                    </div>
+                </div>
+
+                  <!--Feature Box-->
+                <div class="feature-box-two col-xl-3 col-lg-4 col-md-6 col-sm-12 wow fadeInUp" data-wow-delay="600ms" data-wow-duration="1500ms">
+                    <div class="inner-box">
+                        <div class="icon-box">
+                            <span class="circle"></span>
+                        <span ><img src="img/newpaper.png"  style="height: 50px;"></span>
+                        </div>
+                        <h4>Newspaper</h4>
+                    </div>
+                </div>
+
+                 <!--Feature Box-->
+                <div class="feature-box-two col-xl-3 col-lg-4 col-md-6 col-sm-12 wow fadeInUp" data-wow-delay="600ms" data-wow-duration="1500ms">
+                    <div class="inner-box">
+                        <div class="icon-box">
+                            <span class="circle"></span>
+                             <span ><img src="img/kettle.png"  style="height: 50px;"></span>
+                        </div>
+                        <h4>Kettle Facility
+
+</h4>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+  <!-- Main Footer -->
+    <footer class="main-footer">
+        <div class="top-pattern-layer-dark"></div>
+        
+        <!--Widgets Section-->
+        <div class="widgets-section">
+            <div class="auto-container">
+                <div class="row clearfix">
+                    
+                    <!--Column-->
+                    <div class="column col-xl-3 col-lg-12 col-md-12 col-sm-12">
+                        <div class="footer-widget about-widget">
+                            <div class="logo">
+                                <a href="#"><img src="img/logo1.avif" alt="" style="height: 120px;"></a>
+                              
+                            </div>
+                             <div class="widget-title">
+                                            <h4>Queen Paradise</h4>
+                                        </div>
+                                        <p> Our accommodations include cottages, rooms, and villas, each designed with the utmost comfort and luxury in mind.
+                                        </p>
+                      
+                            <li class="social-links">
+                                                <a href="https://www.facebook.com/people/Queens-Paradise-Resort/61557728720691/"><span ><img src="img/facebook.png" style="height: 20px;"></span></a>
+                                               <a href="https://www.instagram.com/queenparadise555/"><span ><img src="img/instagram.png" style="height: 20px;"></span></a>
+                                                <a href="https://www.google.com/search?q=Queens+Paradise+Estate+Resort&stick=H4sIAAAAAAAA_-NgU1I1qDBONDU2MzSzNDAyNk01N0yzMqhISzQwNrBMTja2SDM2MTI1W8QqG1iamppXrBCQWJSYklmcquBaXJJYkqoQlFqcX1QCALmHyRdJAAAA&hl=en&mat=CX9iYTLcnJ7sElcBYJahabNyv0gL4yhguLVJrIVLgIOoaU6Kfx9QVdpXrffvYIe5w82NWhlLArWgC8YPoVCg75b-D2ici_rf9oCQ53oAfbDGzXtm4wuDI7731694M436Was&authuser=1"><span ><img src="img/google.png" style="height: 20px;"></span></a>
+                                         </div>        
+                    </div>
+                    
+                    <!--Column-->
+                    <div class="column col-xl-5 col-lg-8 col-md-12 col-sm-12">
+                        <div class="footer-widget links-widget">
+                            <div class="widget-content">
+                                <div class="row clearfix">
+                                    <div class="col-lg-6 col-md-6 col-sm-12">
+                                        <div class="widget-title">
+                                            <h4>Services</h4>
+                                        </div>
+                                        <ul class="links">
+                                            <li><a href="index.html">Home</a></li>
+                                            <li><a href="about.html">About us </a></li>
+                                            <li><a href="villas.html">Villas & Cottages</a></li>
+                                            <li><a href="aminities.html">Amenities & activities</a></li>
+                                            <li><a href="gallery.html">Gallery</a></li>
+                                               <li><a href="contact.html">Contact </a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-lg-6 col-md-6 col-sm-12">
+                                        <div class="widget-title">
+                                            <h4>Contact</h4>
+                                        </div>
+                                        <ul class="info">
+                                            <li class="address" style="font-size: 15px;"><i ><img src="img/location (1)c.png" alt="" style="height: 20px;"></i> Shivaji Statue, No.77, Old Auroville Road, inside Prince Park Farm House, near ECR, Chinna Kottakuppam, Karuvadikuppam, Puducherry, Tamil Nadu 605104</li>
+                                            <li class="phone"><i ><img src="img/phone (1)c.png" alt="" style="height: 20px;"></i><a href="tel:
++91 83689 40121" style="font-size: 14px;">
++91 83689 40121</a></li>
+                                            <li class="email"><i ><img src="img/gmailc.png" alt="" style="height: 18px;"></i><a href="mailto:queens.paradise10@gmail.com" style="font-size: 13px;"> queens.paradise10@gmail.com</a></li>
+                                        
+                                        </ul>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!--Column-->
+                    <div class="column col-xl-4 col-lg-4 col-md-12 col-sm-12">
+                        <div class="footer-widget newsletter-widget">
+                            <div class="widget-title">
+                                <h4>Newsletter</h4>
+                            </div>
+                            <div class="text" style="text-align: justify;">Stay updated with exclusive offers, upcoming events, and special getaways at Queens Paradise Estate Resort.
+Join our community and never miss a moment of paradise!</div>
+                            <!--Newsletter-->
+                            <div class="newsletter-form">
+                                <form method="post" action="contact.html">
+                                    <div class="form-group clearfix">
+                                        <input type="email" name="email" value="" placeholder="Email" required>
+                                        <button type="submit" class="theme-btn btn-style-one"><span class="btn-title">Send Now</span></button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                        
+                    </div>
+                    
+                    
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+            <div class="auto-container">
+                <div class="inner clearfix">
+                    <div class="copyright">&copy; 2025 Getitmedia Solutions Pvt Ltd  - All Right Reserved</div>
+                    <div class="bottom-links">
+                        <a href="#">Terms of Service</a> &ensp;|&ensp; <a href="#">Privacy Policy</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    </footer>
+
+</div>
+
+
+<script src="js/jquery.js"></script>
+<script src="js/popper.min.js"></script>
+<script src="js/bootstrap.min.js"></script>
+<script src="js/jquery-ui.js"></script>
+<script src="js/jquery.fancybox.js"></script>
+<script src="js/owl.js"></script>
+<script src="js/scrollbar.js"></script>
+<script src="js/appear.js"></script>
+<script src="js/wow.js"></script>
+<script src="js/custom-script.js"></script>
+
+</body>
+</html>
