@@ -537,4 +537,10 @@
 		sortableMasonry();
 	});	
 
+	// Auto-update footer copyright year across all pages
+	$(function() {
+		var year = new Date().getFullYear();
+		$('.js-footer-year').text(year);
+	});
+
 })(window.jQuery);
