@@ -14094,18 +14094,20 @@ html.qp-anim-ready .qp-fade-el.qp-in-view {
 
 .qp-pet-media {
 	position: relative;
-	background: #1E2430;
+	background: #151A23;
 	overflow: hidden;
 	display: flex;
-	align-items: stretch;
+	align-items: center;
+	justify-content: center;
+	padding: 20px 0 20px 20px;
 }
 
 .qp-pet-media img {
 	width: 100% !important;
-	height: 100% !important;
-	min-height: 360px;
-	object-fit: cover !important;
-	object-position: center center !important;
+	height: auto !important;
+	min-height: 0 !important;
+	object-fit: contain !important;
+	border-radius: 18px !important;
 	display: block !important;
 	transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
@@ -14185,12 +14187,11 @@ html.qp-anim-ready .qp-fade-el.qp-in-view {
 	.qp-pet-card {
 		grid-template-columns: 1fr;
 	}
-	.qp-pet-media img {
-		min-height: 280px;
-		max-height: 380px;
+	.qp-pet-media {
+		padding: 18px 18px 0;
 	}
 	.qp-pet-body {
-		padding: 34px 28px;
+		padding: 30px 26px 34px;
 	}
 }
 
