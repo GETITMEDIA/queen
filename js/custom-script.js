@@ -543,4 +543,201 @@
 		$('.js-footer-year').text(year);
 	});
 
+	// Unified Luxury Scroll Fade Animation System (All 18 Pages)
+	document.addEventListener('DOMContentLoaded', function() {
+		if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+			return;
+		}
+
+		document.documentElement.classList.add('qp-anim-ready');
+
+		var rules = [
+			{ sel: '.video-hero-section h1, .video-hero-section .text, .video-hero-section .theme-btn, .page-banner h1, .page-banner .page-nav, .banner-section .content-box h1, .banner-section .content-box .text', anim: 'qp-fade-up', stagger: 110 },
+			{ sel: '.about-section .text-column, .fluid-section:not(.alternate) .image-column, .offers-section-three .image-column', anim: 'qp-fade-left', stagger: 0 },
+			{ sel: '.about-section .image-column, .fluid-section:not(.alternate) .text-column, .offers-section-three .text-column', anim: 'qp-fade-right', stagger: 0 },
+			{ sel: '.fluid-section.alternate .image-column', anim: 'qp-fade-right', stagger: 0 },
+			{ sel: '.fluid-section.alternate .text-column', anim: 'qp-fade-left', stagger: 0 },
+			{ sel: '.room-block-one, .offer-block, .offer-block-two, .news-block, .feature-box-two, .image-block, .qp-villa-card', anim: 'qp-fade-zoom', stagger: 90 },
+			{ sel: '.sec-title, .about-quote, .amenity-tab-item, .amenity-tab-slider, .qp-collab-card, .qp-pet-card, .qp-villas-filters, .featured-block, .history-block, .info-block, .form-box, .map-section, .room-single .upper-box, .qp-footer-col', anim: 'qp-fade-up', stagger: 80 }
+		];
+
+		var targets = [];
+		rules.forEach(function(rule) {
+			var nodes = document.querySelectorAll(rule.sel);
+			nodes.forEach(function(el, idx) {
+				if (el.classList.contains('qp-fade-el')) return;
+				el.classList.add('qp-fade-el', rule.anim);
+				if (rule.stagger) {
+					el.style.transitionDelay = ((idx % 4) * rule.stagger) + 'ms';
+				}
+				targets.push(el);
+			});
+		});
+
+		if (!targets.length) return;
+
+		if ('IntersectionObserver' in window) {
+			var observer = new IntersectionObserver(function(entries) {
+				entries.forEach(function(entry) {
+					if (entry.isIntersecting) {
+						entry.target.classList.add('qp-in-view');
+						observer.unobserve(entry.target);
+					}
+				});
+			}, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+			targets.forEach(function(el) {
+				observer.observe(el);
+			});
+
+			// Immediate reveal for elements already in the initial viewport
+			setTimeout(function() {
+				var vh = window.innerHeight || 900;
+				targets.forEach(function(el) {
+					var rect = el.getBoundingClientRect();
+					if (rect.top < vh * 0.98) {
+						el.classList.add('qp-in-view');
+					}
+				});
+			}, 120);
+		} else {
+			targets.forEach(function(el) {
+				el.classList.add('qp-in-view');
+			});
+		}
+	});
+
+	// Universal Click-to-View Gallery Lightbox (Gallery, Villas, Cottages, Activities, Reviews)
+	$(window).on('load', function() {
+		var lb = null;
+		var lbImg = null;
+		var lbCounter = null;
+		var lbPrev = null;
+		var lbNext = null;
+		var currentList = [];
+		var currentIndex = 0;
+
+		function ensureLightbox() {
+			if (lb) return;
+			lb = document.createElement('div');
+			lb.className = 'qp-lightbox';
+			lb.setAttribute('role', 'dialog');
+			lb.setAttribute('aria-modal', 'true');
+			lb.setAttribute('aria-label', 'Image viewer');
+			lb.innerHTML =
+				'<button type="button" class="qp-lb-btn qp-lb-close" aria-label="Close"><i class="fas fa-times"></i></button>' +
+				'<button type="button" class="qp-lb-btn qp-lb-prev" aria-label="Previous image"><i class="fas fa-chevron-left"></i></button>' +
+				'<figure class="qp-lightbox-stage"><img src="" alt="Gallery preview"><figcaption class="qp-lightbox-counter"></figcaption></figure>' +
+				'<button type="button" class="qp-lb-btn qp-lb-next" aria-label="Next image"><i class="fas fa-chevron-right"></i></button>';
+			document.body.appendChild(lb);
+
+			lbImg = lb.querySelector('img');
+			lbCounter = lb.querySelector('.qp-lightbox-counter');
+			lbPrev = lb.querySelector('.qp-lb-prev');
+			lbNext = lb.querySelector('.qp-lb-next');
+
+			lb.querySelector('.qp-lb-close').addEventListener('click', closeLb);
+			lbPrev.addEventListener('click', function() { stepLb(-1); });
+			lbNext.addEventListener('click', function() { stepLb(1); });
+			lb.addEventListener('click', function(e) {
+				if (e.target === lb) closeLb();
+			});
+
+			document.addEventListener('keydown', function(e) {
+				if (!lb.classList.contains('is-open')) return;
+				if (e.key === 'Escape') closeLb();
+				if (e.key === 'ArrowLeft') stepLb(-1);
+				if (e.key === 'ArrowRight') stepLb(1);
+			});
+
+			var touchStartX = 0;
+			lb.addEventListener('touchstart', function(e) {
+				touchStartX = e.touches[0].clientX;
+			}, { passive: true });
+			lb.addEventListener('touchend', function(e) {
+				var diff = touchStartX - e.changedTouches[0].clientX;
+				if (Math.abs(diff) > 45) stepLb(diff > 0 ? 1 : -1);
+			}, { passive: true });
+		}
+
+		function openLb(list, startSrc) {
+			if (!list.length) return;
+			ensureLightbox();
+			currentList = list;
+			var found = list.indexOf(startSrc);
+			currentIndex = found >= 0 ? found : 0;
+			renderLb();
+			lb.classList.add('is-open');
+			document.body.style.overflow = 'hidden';
+		}
+
+		function closeLb() {
+			if (!lb) return;
+			lb.classList.remove('is-open');
+			document.body.style.overflow = '';
+		}
+
+		function stepLb(dir) {
+			if (!currentList.length) return;
+			currentIndex = (currentIndex + dir + currentList.length) % currentList.length;
+			renderLb();
+		}
+
+		function renderLb() {
+			lbImg.src = currentList[currentIndex];
+			lbCounter.textContent = (currentIndex + 1) + ' / ' + currentList.length;
+			var multi = currentList.length > 1;
+			lbPrev.style.display = multi ? 'inline-flex' : 'none';
+			lbNext.style.display = multi ? 'inline-flex' : 'none';
+		}
+
+		function extractBgUrl(el) {
+			var bg = window.getComputedStyle(el).backgroundImage || el.style.backgroundImage || '';
+			var m = bg.match(/url\(["']?([^"')]+)["']?\)/i);
+			return m ? m[1] : '';
+		}
+
+		function collectUnique(arr) {
+			var seen = {};
+			var out = [];
+			arr.forEach(function(src) {
+				if (src && !seen[src]) {
+					seen[src] = true;
+					out.push(src);
+				}
+			});
+			return out;
+		}
+
+		// Delegated click handler works seamlessly with Owl Carousel cloned items
+		$(document).on('click', '.gallery-block .image img, .room-single .image-block .image img, .slider2 .slide2 img', function(e) {
+			e.preventDefault();
+			var src = this.getAttribute('src');
+			if (!src) return;
+			var $container = $(this).closest('.gallery-section, .room-single, .slider2');
+			var list = [];
+			$container.find('.gallery-block .image img, .image-block .image img, .slide2 img').each(function() {
+				var s = this.getAttribute('src');
+				if (s) list.push(s);
+			});
+			openLb(collectUnique(list), src);
+		});
+
+		// Villa & Cottage detail carousels (.rooms-section-three .image-layer)
+		$(document).on('click', '.rooms-section-three .room-block-three .image-box', function(e) {
+			if ($(e.target).closest('a, .hover-box').length) return;
+			var layer = this.querySelector('.image-layer');
+			if (!layer) return;
+			var src = extractBgUrl(layer);
+			if (!src) return;
+			var $section = $(this).closest('.rooms-section-three');
+			var list = [];
+			$section.find('.room-block-three .image-layer').each(function() {
+				var u = extractBgUrl(this);
+				if (u) list.push(u);
+			});
+			openLb(collectUnique(list), src);
+		});
+	});
+
 })(window.jQuery);
